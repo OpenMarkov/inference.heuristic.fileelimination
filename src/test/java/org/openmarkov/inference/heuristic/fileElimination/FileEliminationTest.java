@@ -1,4 +1,4 @@
-package org.openmarkov.inference.heuristic.fileelimination;
+package org.openmarkov.inference.heuristic.fileElimination;
 
 import static org.junit.Assert.assertTrue;
 
