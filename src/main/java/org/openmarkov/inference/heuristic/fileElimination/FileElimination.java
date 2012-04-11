@@ -101,7 +101,7 @@ public class FileElimination extends EliminationHeuristic {
 		return orderedVariables;
 	}
 
-	public void undoableEditWillHappen(PNUndoableEditEvent e) {
+	public void undoableEditWillHappen(UndoableEditEvent e) {
 	}
 
 	public void undoableEditHappened(UndoableEditEvent e) {
@@ -109,7 +109,7 @@ public class FileElimination extends EliminationHeuristic {
 		fileVariables.remove(variableToEliminate);
 	}
 
-	public void undoEditHappened(PNUndoableEditEvent event) {
+	public void undoEditHappened(UndoableEditEvent event) {
 		// TODO Auto-generated method stub
 		
 	}

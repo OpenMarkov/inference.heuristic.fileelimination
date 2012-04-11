@@ -17,9 +17,11 @@ import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.RemoveNodeEdit;
+import org.openmarkov.core.io.ProbNetReader;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.io.elvira.ElviraParser;
 
 
 public class FileEliminationTest {
@@ -37,17 +39,17 @@ public class FileEliminationTest {
 	private String netName6_6 = "grid_rows_6_columns_6";
 	
 	@Before public void setUp() throws Exception {
-		netName4_4 = IOTests.testsPath + netName4_4 + ".elv"; 
-	   	netName5_5 = IOTests.testsPath + netName5_5 + ".elv"; 
-	   	netName6_6 = IOTests.testsPath + netName6_6 + ".elv"; 
+		netName4_4 = getClass().getResource ("/nets/" + netName4_4 + ".elv").getFile (); 
+	   	netName5_5 = getClass().getResource ("/nets/" + netName5_5 + ".elv").getFile (); 
+	   	netName6_6 = getClass().getResource ("/nets/" + netName6_6 + ".elv").getFile (); 
 	   	
-	   	openmarkov.io.networks.Reader reader = ElviraParser.getUniqueInstance();
-		probNet4_4 = reader.loadProbNet(netName4_4);
+	   	ProbNetReader reader = ElviraParser.getUniqueInstance();
+		probNet4_4 = reader.loadProbNet(netName4_4).getProbNet();
 // TODO Ver si se pueden eliminar estas tres lineas
 //		probNet4_4.getGraph().makeLinksExplicit(false);
-		probNet5_5 = reader.loadProbNet(netName5_5);
+		probNet5_5 = reader.loadProbNet(netName5_5).getProbNet();
 //		probNet5_5.getGraph().makeLinksExplicit(false);
-		probNet6_6 = reader.loadProbNet(netName6_6);
+		probNet6_6 = reader.loadProbNet(netName6_6).getProbNet();
 //		probNet6_6.getGraph().makeLinksExplicit(false);
 	}
 
