@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import javax.swing.event.UndoableEditEvent;
 
 import org.apache.log4j.Logger;
-import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
@@ -32,22 +31,19 @@ import org.openmarkov.core.model.network.Variable;
 public class FileElimination extends EliminationHeuristic {
 
 	// Attributes
-	protected ArrayList<Variable> fileVariables;
-	
-	protected int nextVariable;
+	protected ArrayList<ArrayList<Variable>> fileVariables;
 	
 	// Constructor
 	/** @param probNet <code>ProbNet</code>
-	 * @param variablesToEliminate <code>ArrayList</code> of 
+	 * @param setsOfVariablesToEliminate <code>ArrayList</code> of 
 	 *   <code>Variable</code>
 	 * @param fileName = path + file name. <code>String</code> */
 	public FileElimination(ProbNet probNet, 
-			ArrayList<Variable> variablesToEliminate, String fileName) {
-		super(probNet, variablesToEliminate);
+			ArrayList<ArrayList<Variable>> setsOfVariablesToEliminate, String fileName) {
+		super(probNet, setsOfVariablesToEliminate);
 		fileVariables = 
-			variablesToEliminate = 
-				readEliminationOrder(fileName, variablesToEliminate);
-		nextVariable = 0;
+			setsOfVariablesToEliminate = 
+				readEliminationOrder(fileName, setsOfVariablesToEliminate);
 	}
 	
 	// Methods
@@ -55,20 +51,24 @@ public class FileElimination extends EliminationHeuristic {
 	/** @return The <code>Variable</code> that the heuristic suggest to 
 	 *   eliminate */
 	public Variable getVariableToDelete() {
-		if (fileVariables.size() == 0) {
-			return null;
+		Variable variable = null;
+		ArrayList<Variable> variables = null;
+		int i = fileVariables.size();
+		while (--i >= 0 && (variables = fileVariables.get(i)).size() == 0);
+		if (i >= 0) {
+			variable = variables.get(variables.size() - 1);
 		}
-		return fileVariables.get(nextVariable);
+		return variable; 
 	}
 
 	/** Reads from a file a set of variables names
 	 * @param fileName <code>String</code>
-	 * @param variables <code>ArrayList</code> of 
+	 * @param setsOfSetsVariables <code>ArrayList</code> of 
 	 *   <code>? extends Variable</code>
 	 * @return An ordered <code>ArrayList</code> of variables taken from
 	 *   <code>variables</code> corresponding to the given names */
-	public static ArrayList<Variable> readEliminationOrder(
-			String fileName, ArrayList<? extends Variable> variables) {
+	public static ArrayList<ArrayList<Variable>> readEliminationOrder(
+			String fileName, ArrayList<ArrayList<Variable>> setsOfSetsVariables) {
 		
 		String fullFileName = fileName.replace("elv", "hugin");
 		
@@ -87,15 +87,31 @@ public class FileElimination extends EliminationHeuristic {
 		    Logger.getLogger (FileElimination.class).fatal(ioException);
 		}
 
-		ArrayList<Variable> orderedVariables = new ArrayList<Variable>();
+	    ArrayList<ArrayList<Variable>> orderedVariables = new ArrayList<ArrayList<Variable>>(1);
+	    ArrayList<Variable> allVariables = new ArrayList<Variable>();
+	    orderedVariables.add(allVariables);
 		
 		for(String name : names) {
-			for (Variable variable : variables) {
-				if (name.contains(variable.getName())) {
-					orderedVariables.add(variable);
-					break;
+			for (ArrayList<Variable> variables : setsOfSetsVariables) {
+				for (Variable variable : variables) {
+					if (name.contains(variable.getName())) {
+						allVariables.add(variable);
+						break;
+					}
 				}
 			}
+		}
+		
+		// Reverse variables because they will be taken from the last to the first in the array.
+		int first = 0;
+		int last = allVariables.size() - 1;
+		Variable auxSwap;
+		while (first < last) {
+			auxSwap = allVariables.get(first);
+			allVariables.set(first, allVariables.get(last));
+			allVariables.set(last, auxSwap);
+			first++;
+			last--;
 		}
 		
 		return orderedVariables;
@@ -106,12 +122,10 @@ public class FileElimination extends EliminationHeuristic {
 
 	public void undoableEditHappened(UndoableEditEvent e) {
 		Variable variableToEliminate = getVariableToDelete();
-		fileVariables.remove(variableToEliminate);
+		fileVariables.get(0).remove(variableToEliminate);
 	}
 
 	public void undoEditHappened(UndoableEditEvent event) {
-		// TODO Auto-generated method stub
-		
 	}
 
 

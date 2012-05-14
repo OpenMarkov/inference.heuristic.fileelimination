@@ -59,7 +59,9 @@ public class FileEliminationTest {
 				"Grid0_3", "Grid0_2", "Grid1_0", "Grid0_1", "Grid3_3",
 				"Grid2_2", "Grid1_1", "Grid0_0" };
 		ArrayList<ProbNode> probNetNodes4_4 = probNet4_4.getProbNodes();
-		ArrayList<Variable> variablesToEliminate4_4 = new ArrayList<Variable>();
+		ArrayList<ArrayList<Variable>> variablesToEliminate4_4 = new ArrayList<ArrayList<Variable>>(1);
+		ArrayList<Variable> variables4_4 = new ArrayList<Variable>();
+		variablesToEliminate4_4.add(variables4_4);
 		// Eliminate Column and Row nodes
 		for (ProbNode node : probNetNodes4_4) {
 			Variable variable = node.getVariable();
@@ -67,7 +69,7 @@ public class FileEliminationTest {
 			if (name.contains("Column") || name.contains("Row")) {
 				continue;
 			}
-			variablesToEliminate4_4.add(variable);
+			variables4_4.add(variable);
 		}
 		FileElimination fileElimination4_4 = 
 			new FileElimination(probNet4_4,	variablesToEliminate4_4, 
@@ -94,15 +96,19 @@ public class FileEliminationTest {
 				"Grid1_0", "Grid0_1", "Grid4_4", "Grid3_3", "Grid2_2",
 				"Grid1_1", "Grid0_0" };
 		ArrayList<ProbNode> probNetNodes5_5 = probNet5_5.getProbNodes();
-		ArrayList<Variable> variablesToEliminate5_5 = new ArrayList<Variable>();
+		ArrayList<ArrayList<Variable>> variablesToEliminate5_5 = 
+				new ArrayList<ArrayList<Variable>>();
+		ArrayList<Variable> variables5_5 = new ArrayList<Variable>();
+		variablesToEliminate5_5.add(variables5_5);
 		// Eliminate Column and Row nodes
+		
 		for (ProbNode node : probNetNodes5_5) {
 			Variable variable = node.getVariable();
 			String name = variable.getName();
 			if (name.contains("Column") || name.contains("Row")) {
 				continue;
 			}
-			variablesToEliminate5_5.add(variable);
+			variables5_5.add(variable);
 		}
 		FileElimination fileElimination5_5 = new FileElimination(probNet5_5,
 			variablesToEliminate5_5, netName5_5);
@@ -132,7 +138,9 @@ public class FileEliminationTest {
 				"Grid1_0", "Grid0_1", "Grid5_5", "Grid4_4", "Grid3_3",
 				"Grid2_2", "Grid1_1", "Grid0_0" };
 		ArrayList<ProbNode> probNetNodes6_6 = probNet6_6.getProbNodes();
-		ArrayList<Variable> variablesToEliminate6_6 = new ArrayList<Variable>();
+		ArrayList<ArrayList<Variable>> variablesToEliminate6_6 = new ArrayList<ArrayList<Variable>>();
+		ArrayList<Variable> variables6_6 = new ArrayList<Variable>();
+		variablesToEliminate6_6.add(variables6_6);
 		// Eliminate Column and Row nodes
 		for (ProbNode node : probNetNodes6_6) {
 			Variable variable = node.getVariable();
@@ -140,7 +148,7 @@ public class FileEliminationTest {
 			if (name.contains("Column") || name.contains("Row")) {
 				continue;
 			}
-			variablesToEliminate6_6.add(variable);
+			variables6_6.add(variable);
 		}
 		FileElimination fileElimination6_6 = 
 			new FileElimination(probNet6_6,variablesToEliminate6_6, netName6_6);
