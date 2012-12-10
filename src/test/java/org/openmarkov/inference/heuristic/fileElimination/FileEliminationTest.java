@@ -12,6 +12,7 @@ package org.openmarkov.inference.heuristic.fileElimination;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -43,7 +44,7 @@ public class FileEliminationTest {
 	   	netName5_5 = getClass().getResource ("/nets/" + netName5_5 + ".elv").getFile (); 
 	   	netName6_6 = getClass().getResource ("/nets/" + netName6_6 + ".elv").getFile (); 
 	   	
-	   	ProbNetReader reader = ElviraParser.getUniqueInstance();
+	   	ProbNetReader reader = new ElviraParser();
 		probNet4_4 = reader.loadProbNet(netName4_4).getProbNet();
 // TODO Ver si se pueden eliminar estas tres lineas
 //		probNet4_4.getGraph().makeLinksExplicit(false);
@@ -58,9 +59,9 @@ public class FileEliminationTest {
 				"Grid2_3", "Grid2_1", "Grid2_0", "Grid1_3", "Grid1_2",
 				"Grid0_3", "Grid0_2", "Grid1_0", "Grid0_1", "Grid3_3",
 				"Grid2_2", "Grid1_1", "Grid0_0" };
-		ArrayList<ProbNode> probNetNodes4_4 = probNet4_4.getProbNodes();
-		ArrayList<ArrayList<Variable>> variablesToEliminate4_4 = new ArrayList<ArrayList<Variable>>(1);
-		ArrayList<Variable> variables4_4 = new ArrayList<Variable>();
+		List<ProbNode> probNetNodes4_4 = probNet4_4.getProbNodes();
+		List<List<Variable>> variablesToEliminate4_4 = new ArrayList<>(1);
+		List<Variable> variables4_4 = new ArrayList<Variable>();
 		variablesToEliminate4_4.add(variables4_4);
 		// Eliminate Column and Row nodes
 		for (ProbNode node : probNetNodes4_4) {
@@ -95,10 +96,9 @@ public class FileEliminationTest {
 				"Grid0_3", "Grid2_1", "Grid2_0", "Grid1_2", "Grid0_2",
 				"Grid1_0", "Grid0_1", "Grid4_4", "Grid3_3", "Grid2_2",
 				"Grid1_1", "Grid0_0" };
-		ArrayList<ProbNode> probNetNodes5_5 = probNet5_5.getProbNodes();
-		ArrayList<ArrayList<Variable>> variablesToEliminate5_5 = 
-				new ArrayList<ArrayList<Variable>>();
-		ArrayList<Variable> variables5_5 = new ArrayList<Variable>();
+		List<ProbNode> probNetNodes5_5 = probNet5_5.getProbNodes();
+		List<List<Variable>> variablesToEliminate5_5 = new ArrayList<>();
+		List<Variable> variables5_5 = new ArrayList<>();
 		variablesToEliminate5_5.add(variables5_5);
 		// Eliminate Column and Row nodes
 		
@@ -137,9 +137,9 @@ public class FileEliminationTest {
 				"Grid1_2", "Grid0_3", "Grid0_2", "Grid3_2", "Grid2_3",
 				"Grid1_0", "Grid0_1", "Grid5_5", "Grid4_4", "Grid3_3",
 				"Grid2_2", "Grid1_1", "Grid0_0" };
-		ArrayList<ProbNode> probNetNodes6_6 = probNet6_6.getProbNodes();
-		ArrayList<ArrayList<Variable>> variablesToEliminate6_6 = new ArrayList<ArrayList<Variable>>();
-		ArrayList<Variable> variables6_6 = new ArrayList<Variable>();
+		List<ProbNode> probNetNodes6_6 = probNet6_6.getProbNodes();
+		List<List<Variable>> variablesToEliminate6_6 = new ArrayList<>();
+		List<Variable> variables6_6 = new ArrayList<Variable>();
 		variablesToEliminate6_6.add(variables6_6);
 		// Eliminate Column and Row nodes
 		for (ProbNode node : probNetNodes6_6) {

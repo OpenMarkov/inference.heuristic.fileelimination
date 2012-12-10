@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.event.UndoableEditEvent;
 
@@ -31,7 +32,7 @@ import org.openmarkov.core.model.network.Variable;
 public class FileElimination extends EliminationHeuristic {
 
 	// Attributes
-	protected ArrayList<ArrayList<Variable>> fileVariables;
+	protected List<List<Variable>> fileVariables;
 	
 	// Constructor
 	/** @param probNet <code>ProbNet</code>
@@ -39,7 +40,7 @@ public class FileElimination extends EliminationHeuristic {
 	 *   <code>Variable</code>
 	 * @param fileName = path + file name. <code>String</code> */
 	public FileElimination(ProbNet probNet, 
-			ArrayList<ArrayList<Variable>> setsOfVariablesToEliminate, String fileName) {
+			List<List<Variable>> setsOfVariablesToEliminate, String fileName) {
 		super(probNet, setsOfVariablesToEliminate);
 		fileVariables = 
 			setsOfVariablesToEliminate = 
@@ -52,7 +53,7 @@ public class FileElimination extends EliminationHeuristic {
 	 *   eliminate */
 	public Variable getVariableToDelete() {
 		Variable variable = null;
-		ArrayList<Variable> variables = null;
+		List<Variable> variables = null;
 		int i = fileVariables.size();
 		while (--i >= 0 && (variables = fileVariables.get(i)).size() == 0);
 		if (i >= 0) {
@@ -67,8 +68,8 @@ public class FileElimination extends EliminationHeuristic {
 	 *   <code>? extends Variable</code>
 	 * @return An ordered <code>ArrayList</code> of variables taken from
 	 *   <code>variables</code> corresponding to the given names */
-	public static ArrayList<ArrayList<Variable>> readEliminationOrder(
-			String fileName, ArrayList<ArrayList<Variable>> setsOfSetsVariables) {
+	public static List<List<Variable>> readEliminationOrder(
+			String fileName, List<List<Variable>> setsOfSetsVariables) {
 		
 		String fullFileName = fileName.replace("elv", "hugin");
 		
@@ -87,12 +88,12 @@ public class FileElimination extends EliminationHeuristic {
 		    Logger.getLogger (FileElimination.class).fatal(ioException);
 		}
 
-	    ArrayList<ArrayList<Variable>> orderedVariables = new ArrayList<ArrayList<Variable>>(1);
-	    ArrayList<Variable> allVariables = new ArrayList<Variable>();
+	    List<List<Variable>> orderedVariables = new ArrayList<>(1);
+	    List<Variable> allVariables = new ArrayList<Variable>();
 	    orderedVariables.add(allVariables);
 		
 		for(String name : names) {
-			for (ArrayList<Variable> variables : setsOfSetsVariables) {
+			for (List<Variable> variables : setsOfSetsVariables) {
 				for (Variable variable : variables) {
 					if (name.contains(variable.getName())) {
 						allVariables.add(variable);
