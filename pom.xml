@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.openmarkov</groupId>
   <artifactId>org.openmarkov.inference.heuristic.fileElimination</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.1.5-SNAPSHOT</version>
   <name>org.openmarkov.inference.heuristic.fileElimination</name>
   <description>File elimination inference heuristic</description>
   
@@ -54,7 +54,7 @@
       <dependency>
         <groupId>org.openmarkov</groupId>
         <artifactId>org.openmarkov.core</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.1.5-SNAPSHOT</version>
       </dependency>
 
       <dependency>
@@ -72,7 +72,7 @@
 		<dependency>
 			<groupId>org.openmarkov</groupId>
 			<artifactId>org.openmarkov.io.elvira</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>0.1.5-SNAPSHOT</version>
 			<scope>test</scope>
 		</dependency>      
    </dependencies>

@@ -19,8 +19,8 @@ import org.junit.Test;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.RemoveNodeEdit;
 import org.openmarkov.core.io.ProbNetReader;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.io.elvira.ElviraParser;
 
@@ -59,12 +59,12 @@ public class FileEliminationTest {
 				"Grid2_3", "Grid2_1", "Grid2_0", "Grid1_3", "Grid1_2",
 				"Grid0_3", "Grid0_2", "Grid1_0", "Grid0_1", "Grid3_3",
 				"Grid2_2", "Grid1_1", "Grid0_0" };
-		List<ProbNode> probNetNodes4_4 = probNet4_4.getProbNodes();
+		List<Node> probNetNodes4_4 = probNet4_4.getNodes();
 		List<List<Variable>> variablesToEliminate4_4 = new ArrayList<>(1);
 		List<Variable> variables4_4 = new ArrayList<Variable>();
 		variablesToEliminate4_4.add(variables4_4);
 		// Eliminate Column and Row nodes
-		for (ProbNode node : probNetNodes4_4) {
+		for (Node node : probNetNodes4_4) {
 			Variable variable = node.getVariable();
 			String name = variable.getName();
 			if (name.contains("Column") || name.contains("Row")) {
@@ -96,13 +96,13 @@ public class FileEliminationTest {
 				"Grid0_3", "Grid2_1", "Grid2_0", "Grid1_2", "Grid0_2",
 				"Grid1_0", "Grid0_1", "Grid4_4", "Grid3_3", "Grid2_2",
 				"Grid1_1", "Grid0_0" };
-		List<ProbNode> probNetNodes5_5 = probNet5_5.getProbNodes();
+		List<Node> probNetNodes5_5 = probNet5_5.getNodes();
 		List<List<Variable>> variablesToEliminate5_5 = new ArrayList<>();
 		List<Variable> variables5_5 = new ArrayList<>();
 		variablesToEliminate5_5.add(variables5_5);
 		// Eliminate Column and Row nodes
 		
-		for (ProbNode node : probNetNodes5_5) {
+		for (Node node : probNetNodes5_5) {
 			Variable variable = node.getVariable();
 			String name = variable.getName();
 			if (name.contains("Column") || name.contains("Row")) {
@@ -137,12 +137,12 @@ public class FileEliminationTest {
 				"Grid1_2", "Grid0_3", "Grid0_2", "Grid3_2", "Grid2_3",
 				"Grid1_0", "Grid0_1", "Grid5_5", "Grid4_4", "Grid3_3",
 				"Grid2_2", "Grid1_1", "Grid0_0" };
-		List<ProbNode> probNetNodes6_6 = probNet6_6.getProbNodes();
+		List<Node> probNetNodes6_6 = probNet6_6.getNodes();
 		List<List<Variable>> variablesToEliminate6_6 = new ArrayList<>();
 		List<Variable> variables6_6 = new ArrayList<Variable>();
 		variablesToEliminate6_6.add(variables6_6);
 		// Eliminate Column and Row nodes
-		for (ProbNode node : probNetNodes6_6) {
+		for (Node node : probNetNodes6_6) {
 			Variable variable = node.getVariable();
 			String name = variable.getName();
 			if (name.contains("Column") || name.contains("Row")) {
