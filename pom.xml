@@ -18,11 +18,11 @@
             <version>${openmarkov.version}</version>
         </dependency>
 
-        <dependency>
-            <groupId>org.openmarkov</groupId>
-            <artifactId>org.openmarkov.io.elvira</artifactId>
-            <version>${openmarkov.version}</version>
-            <scope>test</scope>
-        </dependency>
+        <!--<dependency>-->
+            <!--<groupId>org.openmarkov</groupId>-->
+            <!--<artifactId>org.openmarkov.io.elvira</artifactId>-->
+            <!--<version>${openmarkov.version}</version>-->
+            <!--<scope>test</scope>-->
+        <!--</dependency>-->
     </dependencies>
 </project>
