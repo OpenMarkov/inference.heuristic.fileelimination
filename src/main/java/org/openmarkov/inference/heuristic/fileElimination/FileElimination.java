@@ -7,7 +7,8 @@
 
 package org.openmarkov.inference.heuristic.fileElimination;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
@@ -70,7 +71,7 @@ public class FileElimination extends EliminationHeuristic {
 			}
 			in.close();
 		} catch (IOException ioException) {
-			Logger.getLogger(FileElimination.class).fatal(ioException);
+			LogManager.getLogger(FileElimination.class).fatal(ioException);
 		}
 
 		List<List<Variable>> orderedVariables = new ArrayList<>(1);
